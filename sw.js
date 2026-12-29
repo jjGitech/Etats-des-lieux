@@ -1,5 +1,5 @@
 // Copie de l'application sur le téléphone : elle s'ouvre sans réseau.
-const V='edl-da38982696',F=["./","config.js","style.css","app.js","manifest.webmanifest","icone-180.png","icone-192.png","icone-512.png","lib/jspdf.js","lib/archivo-latin-400-normal.woff2","lib/archivo-latin-500-normal.woff2","lib/archivo-latin-600-normal.woff2","lib/archivo-latin-700-normal.woff2"];
+const V='edl-88eb491c21',F=["./","config.js","style.css","app.js","manifest.webmanifest","icone-180.png","icone-192.png","icone-512.png","lib/jspdf.js","lib/archivo-latin-400-normal.woff2","lib/archivo-latin-500-normal.woff2","lib/archivo-latin-600-normal.woff2","lib/archivo-latin-700-normal.woff2"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'}))))));
 self.addEventListener('message',e=>{if(e.data==='maj')self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(k=>k.startsWith('edl-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
